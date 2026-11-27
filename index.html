@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İyi ki doğdun</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#cfe8ff;--ink:#27205c;--cake:#ff7aa8;--cream:#fff4d6;--flame:#ffb000;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1846;--ink:#fff4d6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1846;--ink:#fff4d6;color-scheme:dark}
+*{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-x:hidden}
+h1{font-size:clamp(3rem,15vw,6rem);line-height:1;margin:0 0 48px;font-weight:800}
+.candles{display:flex;gap:28px;justify-content:center}
+.candle{width:44px;height:96px;border:0;background:none;padding:0;position:relative;cursor:pointer}
+.candle::after{content:"";position:absolute;left:15px;bottom:0;width:14px;height:62px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(45deg,#6b5cff 0 8px,#fff 8px 16px)}
+.flame{position:absolute;left:12px;top:2px;width:20px;height:30px;background:var(--flame);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 22px var(--flame);animation:f .5s ease-in-out infinite alternate}
+@keyframes f{to{transform:scale(.88,1.08) rotate(4deg)}}
+.out .flame{display:none}
+.top,.base{margin:0 auto;border-radius:22px 22px 8px 8px;height:76px}
+.top{width:min(250px,75vw);background:var(--cream);border-bottom:14px solid var(--cake)}
+.base{width:min(320px,92vw);background:var(--cake);border-top:16px solid var(--cream)}
+p{font-size:1.3rem;max-width:30ch;margin:28px 0 12px}
+#again{font:inherit;padding:8px 22px;border-radius:99px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.c{position:fixed;top:-12px;width:9px;height:15px;pointer-events:none;animation:d 2.8s linear forwards}
+@keyframes d{to{transform:translateY(110vh) rotate(720deg)}}
+#gift{width:var(--w);height:var(--w);border:0;padding:0;cursor:pointer;position:relative;background:none;margin:40px auto 0;display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+#gift span{position:absolute;display:block}
+.box{inset:22% 6% 0;background:var(--g);border-radius:6px}
+.lid{left:0;right:0;top:14%;height:18%;background:var(--g);border-radius:6px;box-shadow:0 5px 0 #0003;transition:transform .35s,opacity .35s}
+.rib{left:43%;width:14%;top:14%;bottom:0;background:var(--cream)}
+.bow{left:29%;width:42%;top:0;height:15%;border-radius:50%;background:radial-gradient(circle at 25% 50%,transparent 15%,var(--cream) 17% 34%,transparent 36%),radial-gradient(circle at 75% 50%,transparent 15%,var(--cream) 17% 34%,transparent 36%)}
+#gift.open .lid,#gift.open .bow{transform:translateY(-60px) rotate(-18deg);opacity:0}
+@keyframes pop{from{transform:scale(.2)}}
+#cake{width:100%;animation:pop .6s}
+.stage{min-height:300px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#gift,#cake{animation:none}.flame{animation:none}.c{display:none}}
+</style>
+</head>
+<body>
+<h1>İyi ki doğdun!</h1>
+<div class="stage">
+<button id="gift"><span class="box"></span><span class="rib"></span><span class="lid"></span><span class="bow"></span></button>
+<div id="cake" hidden>
+<div class="candles"><button class="candle" aria-label="Mumu söndür"><span class="flame"></span></button></div>
+<div class="top" style="width:130px;height:46px"></div>
+<div class="base" style="width:180px;height:52px"></div>
+</div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<button id="again" hidden>Baştan başla</button>
+<script>
+const $=i=>document.getElementById(i),g=$('gift'),k=$('cake'),m=$('msg'),a=$('again'),c=document.querySelector('.candle');
+const col=['#ff7aa8','#6b5cff','#22b99a','#ff8a3d','#e8484f'];let n,busy;
+function show(){g.style.setProperty('--w',(250-n*20)+'px');g.style.setProperty('--g',col[n%5]);g.className='';g.setAttribute('aria-label',(n+1)+'. hediyeyi aç');g.style.animation='none';g.offsetWidth;g.style.animation='';m.textContent=(n+1)+'. hediye (10 hediyeden). Açmak için dokun!'}
+function reset(){n=0;busy=false;g.hidden=false;k.hidden=a.hidden=true;c.classList.remove('out');show()}
+g.onclick=()=>{if(busy)return;busy=true;g.classList.add('open');setTimeout(()=>{busy=false;if(++n<10)show();else{g.hidden=true;k.hidden=false;m.textContent='Sürpriz, küçük bir pasta! Dilek tut ve mumu söndür.'}},400)};
+c.onclick=()=>{if(!a.hidden)return;c.classList.add('out');a.hidden=false;m.textContent='Dileğin gerçek olsun! Yeni yaşın sağlık ve neşeyle dolsun.';
+for(let i=0;i<90;i++){const s=document.createElement('i');s.className='c';s.style.left=Math.random()*100+'vw';s.style.background=col[i%5];s.style.animationDelay=Math.random()+'s';s.onanimationend=()=>s.remove();document.body.append(s)}};
+a.onclick=reset;reset();
+</script>
+</body>
+</html>
